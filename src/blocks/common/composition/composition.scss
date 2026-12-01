@@ -2,15 +2,16 @@
 @use "core/mixins" as mix;
 
 // --------------------------------------
-// Composition — «Что внутри» (Figma: 1920 / 1440 / 768 / 375)
-// Две колонки (нутрицевтики | аминокислоты) с золотой линией между ними,
+// Composition — «Что внутри» (Figma: страница «правки», макет 1920)
+// Вкладки по дозировке (components/general/tabs), в каждой — две колонки
+// (нутрицевтики | аминокислоты) с золотой линией между ними,
 // справа вертикальный логотип-водяной знак (только десктоп).
 // 768: две колонки без линии, заголовки колонок по центру. Мобильный: друг под другом.
 // --------------------------------------
 
 .composition {
     position: relative;
-    padding: var(--section-padding) 0 mix.fluid(60px, 118px);
+    padding: var(--section-padding) 0 mix.fluid(60px, 80px);
     overflow: clip;
     background: var(--color-cream);
     border-bottom: var(--section-border);
@@ -55,21 +56,66 @@
 }
 
 // --------------------------------------
+// Вкладки по дозировке
+// --------------------------------------
+
+// Класс .tabs.composition-tabs — чтобы переопределения побеждали стили компонента
+.tabs.composition-tabs {
+    --tabs-gap: #{mix.fluid(32px, 46px)};
+
+    margin-top: mix.fluid(24px, 32px);
+
+    @include bp.mq(desktop-s) {
+        --tabs-gap: 32px;
+
+        margin-top: 24px;
+    }
+
+    @include bp.mq(tablet-l) {
+        --tabs-gap: 24px;
+
+        margin-top: 16px;
+    }
+
+    .nav {
+        gap: mix.fluid(24px, 35px);
+        max-width: mix.fluid(640px, 749px);
+
+        @include bp.mq(tablet-l) {
+            gap: 12px;
+            max-width: none;
+        }
+    }
+
+    .nav-item {
+        padding: mix.fluid(12px, 17px) 20px;
+        font-size: mix.fluid(16px, 20px);
+
+        // Неактивная — белая (макет); активная остаётся молочной из компонента
+        &:not(.is-active) {
+            background-color: var(--color-white);
+        }
+
+        @include bp.mq(tablet-l) {
+            font-size: 16px;
+        }
+
+        @include bp.mq(tablet) {
+            font-size: 14px;
+        }
+    }
+}
+
+// --------------------------------------
 // Колонки
 // --------------------------------------
 
 .composition-groups {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: mix.fluid(32px, 42px);
-
-    @include bp.mq(desktop-s) {
-        margin-top: 32px;
-    }
 
     @include bp.mq(tablet-l) {
         gap: 24px;
-        margin-top: 16px;
     }
 
     @include bp.mq(tablet) {
@@ -173,6 +219,7 @@
     .composition:not(.is-ready) {
         .composition-title,
         .composition-wordmark,
+        .composition-tabs .nav,
         .composition-group-title,
         .composition-item {
             visibility: hidden;

@@ -1,6 +1,6 @@
 {#
     Слайд первого экрана.
-    slide: { title, subtitle, list[], button{text, href}, image{src, srcset, width, height, alt} }
+    slide: { title, subtitle, button{text, href}, image{src, width, height, alt} }
     titleTag: h1 для первого слайда, h2 для остальных
     Все картинки грузятся лениво (первый экран прикроет прелоадер).
 #}
@@ -17,14 +17,6 @@
                     <p class="hero-subtitle">{{ slide.subtitle | safe }}</p>
                 {% endif %}
 
-                {% if slide.list and slide.list | length %}
-                    <ul class="list-dots hero-list">
-                        {% for item in slide.list %}
-                            <li>{{ item }}</li>
-                        {% endfor %}
-                    </ul>
-                {% endif %}
-
                 {% if slide.button %}
                     {{ button(text=slide.button.text, href=slide.button.href, type="link", variant="gold", size="l", class="hero-button") }}
                 {% endif %}
@@ -36,8 +28,6 @@
                 <div class="hero-picture">
                     {{ image(
                         src=slide.image.src,
-                        srcset=slide.image.srcset,
-                        sizes="(max-width: 767.98px) 110vw, (max-width: 1023.98px) 75vw, 67vw",
                         width=slide.image.width,
                         height=slide.image.height,
                         alt=slide.image.alt

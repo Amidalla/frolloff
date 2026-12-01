@@ -5,17 +5,16 @@ import { isSingleSlide } from "../../../js/utils/slider.js";
 
 // --------------------------------------
 // Анимации первого экрана (GSAP)
-// Текст выезжает снизу по очереди: заголовок → подзаголовок → пункты списка → кнопка → стрелки.
-// Фото продукта «проявляется» внутри маски: из размытия, с приближением и сдвигом справа.
+// Текст выезжает снизу по очереди: заголовок → подзаголовок → кнопка → стрелки.
+// Фото продукта «проявляется»: из размытия, с приближением и сдвигом справа.
 // Стартует, когда первый экран в зоне видимости (js/utils/reveal.js); при смене слайдов не повторяется.
 // --------------------------------------
 
-// Элементы текста слайда в порядке появления (пункты списка — по одному)
+// Элементы текста слайда в порядке появления
 function textItems(slide) {
     return [
         slide.querySelector(".hero-title"),
         slide.querySelector(".hero-subtitle"),
-        ...slide.querySelectorAll(".hero-list li"),
         slide.querySelector(".hero-button")
     ].filter(Boolean);
 }
@@ -38,7 +37,6 @@ const PICTURE_FROM = { xPercent: 10, scale: 1.18, filter: "blur(16px) brightness
 // фото — отдельно, когда загрузится. Возвращает функцию запуска.
 function buildIntro(root, slide) {
     const controls = root.querySelectorAll(".hero-arrows .slider-arrow, .hero-pagination");
-    const wordmark = root.querySelector(".hero-wordmark img");
     const picture = slide.querySelector(".hero-picture img");
 
     const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out", clearProps: "transform" } });
@@ -59,9 +57,6 @@ function buildIntro(root, slide) {
             { y: 0, autoAlpha: 1, duration: 0.9, stagger: TEXT_STAGGER, ease: "sine.out" },
             items.length * TEXT_STAGGER
         );
-    }
-    if (wordmark) {
-        tl.fromTo(wordmark, { y: -80, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.2 }, 0.3);
     }
     // Следующий блок («Преимущества») стартует, когда первый экран в основном появился
     tl.call(heroIntroDone, null, 0.9);

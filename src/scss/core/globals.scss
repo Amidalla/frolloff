@@ -123,15 +123,6 @@ p {
     max-width: calc(var(--container-width) + var(--container-padding) * 2);
     padding: 0 var(--container-padding);
     margin: 0 auto;
-
-    // Контейнер всегда начинается с целого пикселя.
-    // Иначе при нечётной разнице (окно − контейнер) всё внутри
-    // сдвигается на 0.5px и тонкие линии (лого, стрелки) размываются.
-    @supports (padding: round(down, 1.5px, 1px)) {
-        max-width: none;
-        padding-inline: max(var(--container-padding), round(down, calc((100% - var(--container-width)) / 2), 1px));
-        margin: 0;
-    }
 }
 
 // --------------------------------------

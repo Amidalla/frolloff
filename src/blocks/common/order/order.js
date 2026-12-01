@@ -4,7 +4,7 @@ import { gsap, onEnter, reducedMotion, addRiseReveal } from "../../../js/utils/r
 // --------------------------------------
 // Появление «Попробуйте курс» (GSAP), как на bip-it
 // Слева метка → заголовок → текст → «Где купить» поднимаются снизу; кнопки маркетплейсов
-// подъезжают снизу одна за другой, следом «30 стиков в упаковке». Форма поднимается целиком.
+// подъезжают снизу одна за другой. Форма поднимается целиком.
 // Лист-контур проявляется и двигается за мышью (data-attract) — его x/y здесь не трогаем.
 // --------------------------------------
 
@@ -32,7 +32,6 @@ function initAnimation(section) {
         { y: 0, autoAlpha: 1, filter: "blur(0px)", duration: 0.8, stagger: 0.1, clearProps: "transform,filter" },
         0.45
     );
-    addRiseReveal(tl, section.querySelectorAll(".order-note"), 0.75, blur);
 
     const form = section.querySelector(".order-form");
     if (form) {

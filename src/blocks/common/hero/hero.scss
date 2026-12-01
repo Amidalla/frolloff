@@ -2,10 +2,10 @@
 @use "core/mixins" as mix;
 
 // --------------------------------------
-// Hero — первый экран (Figma: 1920 / 1440 / 768 / 375)
+// Hero — первый экран (Figma: страница «правки», макет 1920)
 // Слайдер: на десктопе стрелки, на планшете и мобильном — точки.
-// Картинка с продуктами — <img> с масками из макета:
-// растушёвка снизу (hero-mask-fade) + контур продуктов (hero-mask-shape).
+// Картинка слайда — цельный PNG-коллаж с прозрачностью, без CSS-масок;
+// прижата к нижней кромке экрана, как в макете.
 // --------------------------------------
 
 .hero {
@@ -13,10 +13,11 @@
     --hero-height: #{mix.fluid(727px, 941px)};
     --hero-content-top: #{mix.fluid(101px, 153px)};
 
-    // Картинка: позиция от левого/верхнего края экрана
-    --hero-media-left: max(#{mix.fluid(572px, 633px)}, calc(50% - 327px));
-    --hero-media-top: #{mix.fluid(77px, 101px)};
-    --hero-media-width: #{mix.fluid(870px, 1174px)};
+    // Слот картинки по умолчанию: отступы от левого и нижнего краёв экрана
+    // (картинка стоит на нижней кромке, уходя за неё на 38px — как в макете).
+    --hero-media-left: #{mix.fluid(560px, 747px)};
+    --hero-media-bottom: #{mix.fluid(-29px, -38px)};
+    --hero-media-width: #{mix.fluid(829px, 1106px)};
 
     position: relative;
     overflow: hidden;
@@ -33,9 +34,9 @@
     @include bp.mq(desktop-s) {
         --hero-height: 727px;
         --hero-content-top: 101px;
-        --hero-media-left: 39.72vw;
-        --hero-media-top: 77px;
-        --hero-media-width: 60.45vw;
+        --hero-media-left: 38.92vw;
+        --hero-media-bottom: -29px;
+        --hero-media-width: 57.58vw;
 
         background:
             radial-gradient(34.2% 30.7% at 61.9% 38.5%, #1e4e91, rgb(23 30 82 / 0%)),
@@ -51,7 +52,7 @@
         --hero-height: max(564px, round(73.44vw, 1px));
         --hero-content-top: 81px;
         --hero-media-left: 33.52vw;
-        --hero-media-top: 22.88vw;
+        --hero-media-bottom: -4.6vw;
         --hero-media-width: 67.91vw;
     }
 
@@ -89,15 +90,14 @@
 .hero-title {
     @include mix.h1;
 
-    // Перенос как в макете: «Морской коллаген / в желе-стиках»
-    max-width: 9.2em;
+    // Переносы заданы <br> в данных (макет 1920)
+    max-width: 10em;
 }
 
 .hero-subtitle {
     @include mix.subtitle;
 
-    // Перенос как в макете: «…и энергия / из глубины океана»
-    max-width: 16.5em;
+    max-width: 21em;
     margin-top: mix.fluid(16px, 18px);
 
     @include bp.mq(desktop-s) {
@@ -110,21 +110,6 @@
 
     @include bp.mq(tablet) {
         margin-top: 17px;
-    }
-}
-
-.hero-list {
-    margin-top: mix.fluid(18px, 24px);
-    font-size: mix.fluid(16px, 18px);
-    line-height: 1.22;
-
-    @include bp.mq(desktop-s) {
-        margin-top: 18px;
-        font-size: 16px;
-    }
-
-    @include bp.mq(tablet-l) {
-        margin-top: 16px;
     }
 }
 
@@ -159,39 +144,28 @@
 // Картинка с продуктами
 // --------------------------------------
 
+// Высоту задаёт сама картинка — слайды могут быть любых пропорций;
+// привязка снизу — композиция всегда стоит на нижней кромке экрана
 .hero-media {
     position: absolute;
-    top: var(--hero-media-top);
+    bottom: var(--hero-media-bottom);
     left: var(--hero-media-left);
     width: var(--hero-media-width);
-    aspect-ratio: 1173.84 / 898.3;
     pointer-events: none;
 
     @include bp.mq(tablet) {
         position: relative;
-        top: auto;
+        bottom: auto;
         left: auto;
         width: calc(100% - 2px);
         margin: 16px auto -10%;
     }
 }
 
-.hero-picture {
-    position: absolute;
-    inset: 0;
-    mask:
-        url("../assets/images/system/hero-mask-fade.svg") 0 0 / 100% 100% no-repeat,
-        url("../assets/images/system/hero-mask-shape.svg") 59.3% 12.92% / 93.1% 77.64% no-repeat;
-    mask-composite: intersect;
-
-    img {
-        position: absolute;
-        top: -2.706%;
-        left: -9.185%;
-        width: 109.23%;
-        max-width: none;
-        height: auto;
-    }
+.hero-picture img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 // --------------------------------------
@@ -240,28 +214,6 @@
     }
 }
 
-// Вертикальный логотип справа — только на широком десктопе.
-// Обёртка двигается за курсором (data-attract, js/utils/attract.js), картинку анимирует появление.
-.hero-wordmark {
-    position: absolute;
-    top: 19.64%;
-    right: max(109px, calc(50% - 851px));
-    z-index: 1;
-    display: none;
-    width: 86px;
-    pointer-events: none;
-
-    @media (width >= 1700px) {
-        display: block;
-    }
-
-    img {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
-}
-
 // --------------------------------------
 // Анимация появления (hero.js, GSAP)
 // До запуска скрипта элементы скрыты, чтобы не мелькнул готовый экран;
@@ -271,10 +223,8 @@
 @media (prefers-reduced-motion: no-preference) {
     .hero:not(.is-ready) {
         .hero-content > *,
-        .hero-list li,
         .hero-arrows .slider-arrow,
-        .hero-pagination,
-        .hero-wordmark {
+        .hero-pagination {
             visibility: hidden;
         }
     }

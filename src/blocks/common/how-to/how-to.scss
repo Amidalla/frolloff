@@ -2,19 +2,18 @@
 @use "core/mixins" as mix;
 
 // --------------------------------------
-// How-to — «Как принимать» (Figma: 1920 / 1440 / 768 / 375)
-// Три шага в ряд; на 1920 шаги выровнены по центру,
-// на 1440 и 768 цифры сверху, тексты прижаты к низу.
-// Мобильный: шаги друг под другом.
+// How-to — «Как принимать» (Figma: страница «правки», макет 1920)
+// Три шага в ряд по центру: цифра-фон, поверх — золотой заголовок,
+// под цифрой — текст по центру. Мобильный: шаги друг под другом.
 // --------------------------------------
 
 .how-to {
-    padding: var(--section-padding) 0 mix.fluid(49px, 80px);
+    padding: var(--section-padding) 0 mix.fluid(90px, 123px);
     background: var(--color-cream);
     border-bottom: var(--section-border);
 
     @include bp.mq(desktop-s) {
-        padding-bottom: 49px;
+        padding-bottom: 90px;
     }
 
     @include bp.mq(tablet-l) {
@@ -22,25 +21,15 @@
     }
 
     @include bp.mq(tablet) {
-        padding-bottom: 68px;
+        padding-bottom: 48px;
     }
 }
 
 .how-to-header {
+    // На планшете и мобильном текст шапки — с интерлиньяжем 1.25 (макет)
     @include bp.mq(tablet-l) {
-        margin-bottom: 40px;
-
-        // В макете текст в 2 строки при ширине ровно 480px — даём небольшой запас
         .section-text {
-            max-width: 500px;
-        }
-    }
-
-    @include bp.mq(tablet) {
-        margin-bottom: 16px;
-
-        .section-text {
-            max-width: none;
+            line-height: 1.25;
         }
     }
 }
@@ -56,7 +45,6 @@
 
     @include bp.mq(desktop-s) {
         gap: 24px;
-        align-items: stretch;
     }
 
     @include bp.mq(tablet) {
@@ -67,13 +55,17 @@
     }
 
     // Высота цифры каждого шага своя (по макету): 01 — 1.5, 02 — 1.53, 03 — 1.96
-    // от базового размера --how-to-number-size.
+    // от базового размера --how-to-number-size. У «03» бокс в раскладке
+    // короче картинки (--number-box = высота «02») — хвост цифры свисает
+    // на текст; заголовок центрируется ниже середины цифры (--title-y).
     .how-to-step:nth-child(2) {
         --number-ratio: 1.53;
     }
 
     .how-to-step:nth-child(3) {
         --number-ratio: 1.96;
+        --number-box: 1.53;
+        --title-y: 0.48;
     }
 }
 

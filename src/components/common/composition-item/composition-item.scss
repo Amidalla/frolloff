@@ -4,11 +4,11 @@
 // --------------------------------------
 // Composition item — пункт состава (блок «Что внутри»)
 // Круг — CSS (фон), галочка — встроенный SVG.
-// Название 34 → 28 → 23 (Cormorant SC), дозировка 20 → 16
+// Название 34 → 28 → 23 (Cormorant SC)
 // --------------------------------------
 
 .composition-item {
-    --composition-check-size: 31px;
+    --composition-check-size: 32px;
     --composition-check-bg: var(--gradient-gold);
     --composition-check-stroke: var(--color-milk);
 
@@ -49,14 +49,6 @@
         }
     }
 
-    // Высоту строки задаёт только название: у обёртки нет своей «строки»,
-    // иначе разные шрифты на одной базовой линии раздувают высоту пункта
-    .body {
-        min-width: 0;
-        font-size: 0;
-        line-height: 0;
-    }
-
     .name {
         font-family: var(--font-family-secondary);
         font-size: mix.fluid(28px, 34px);
@@ -70,31 +62,6 @@
         @include bp.mq(tablet-l) {
             font-size: 23px;
             line-height: 28px;
-        }
-    }
-
-    // Пробел между названием и дозировкой (у обёртки font-size: 0) —
-    // при переносе он исчезает, и дозировка начинается без отступа
-    .name::after {
-        content: " ";
-    }
-
-    .value {
-        font-size: mix.fluid(16px, 20px);
-        font-weight: 500;
-        line-height: 1;
-
-        @include bp.mq(desktop-s) {
-            font-size: 16px;
-        }
-
-        // Планшет/мобильный: дозировка может перенестись на свою строку — даём ей
-        // полную высоту строки, но прижимаем к верху, чтобы не раздувать строку с названием
-        @include bp.mq(tablet-l) {
-            position: relative;
-            top: 2px;
-            line-height: 28px;
-            vertical-align: top;
         }
     }
 }

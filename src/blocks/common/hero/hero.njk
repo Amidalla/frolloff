@@ -1,7 +1,6 @@
 {% from "data/home.njk" import heroSlides %}
 {% from "blocks/common/hero/hero-slide.njk" import render as heroSlide %}
 {% from "components/general/slider-arrow/slider-arrow.njk" import render as sliderArrow %}
-{% from "components/general/image/image.njk" import render as image %}
 
 <section class="hero" data-hero>
     <div class="swiper hero-slider">
@@ -23,9 +22,4 @@
             <div class="swiper-pagination static hero-pagination"></div>
         </div>
     {% endif %}
-
-    {# Обёртка двигается за курсором (data-attract), картинку внутри анимирует появление в hero.js #}
-    <div class="hero-wordmark" data-attract="0.3" data-attract-y="0.05" aria-hidden="true">
-        {{ image(src="./assets/images/system/hero-wordmark.svg", width=86, height=533, decorative=true) }}
-    </div>
 </section>

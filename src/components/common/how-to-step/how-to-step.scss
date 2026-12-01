@@ -3,70 +3,74 @@
 
 // --------------------------------------
 // How-to step — шаг приёма (блок «Как принимать»)
-// Цифра 100% на 1920 → 73% на 1440 → 49% на 768 → 36,5% на 375
-// Заголовок 22 → 18, текст 20 → 16 (15 на планшете)
+// Цифра-фон по центру, золотой заголовок поверх неё, текст под цифрой.
+// Цифра 100% на 1920 → 73% на 1440 → 49,4% на 768 → 36,5% на 375
+// Заголовок — 60% от размера цифр, текст 20 → 16 (15 на планшете)
 // --------------------------------------
 
 .how-to-step {
     // Базовый размер цифр: высота цифры = --number-ratio × этот размер.
-    // --number-ratio переопределяется на уровне блока (.how-to-steps) по позиции шага.
+    // --number-ratio, --number-box (высота бокса цифры в раскладке; у «03»
+    // он короче картинки — хвост свисает на текст, как в макете)
+    // и --title-y (центр заголовка на цифре, доля её высоты)
+    // переопределяются на уровне блока (.how-to-steps) по позиции шага.
     --how-to-number-size: #{mix.fluid(73px, 100px)};
     --number-ratio: 1.5;
+    --title-y: 0.47;
+
+    position: relative;
 
     display: flex;
     flex-direction: column;
     gap: 16px;
-    align-items: flex-start;
+    align-items: center;
     min-width: 0;
 
     @include bp.mq(desktop-s) {
         --how-to-number-size: 73px;
-
-        justify-content: space-between;
     }
 
     @include bp.mq(tablet-l) {
-        --how-to-number-size: 49px;
+        --how-to-number-size: 49.4px;
     }
 
     @include bp.mq(tablet) {
-        --how-to-number-size: 36px;
-
-        justify-content: flex-start;
+        --how-to-number-size: 36.5px;
     }
 
     .number {
         display: block;
         flex: 0 0 auto;
-        height: calc(var(--number-ratio) * var(--how-to-number-size));
+        width: 100%;
+        height: calc(var(--number-box, var(--number-ratio)) * var(--how-to-number-size));
 
         img {
             display: block;
             width: auto;
-            height: 100%;
+            height: calc(var(--number-ratio) * var(--how-to-number-size));
+            margin: 0 auto;
         }
-    }
-
-    .body {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        color: var(--color-ink);
     }
 
     .title {
-        font-size: mix.fluid(18px, 22px);
+        @include mix.text-gold;
+
+        position: absolute;
+        top: calc(var(--number-ratio) * var(--how-to-number-size) * var(--title-y));
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: var(--font-family-primary);
+        font-size: calc(var(--how-to-number-size) * 0.6);
         font-weight: 500;
         line-height: 1.22;
-
-        @include bp.mq(desktop-s) {
-            font-size: 18px;
-        }
+        white-space: nowrap;
     }
 
     .text {
+        width: 100%;
         font-size: mix.fluid(16px, 20px);
         line-height: 1.22;
+        text-align: center;
 
         @include bp.mq(desktop-s) {
             font-size: 16px;

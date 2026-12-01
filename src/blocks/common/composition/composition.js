@@ -43,6 +43,7 @@ export function composition(context = document) {
     const tl = addRiseReveal(gsap.timeline({ paused: true }), root.querySelectorAll(".composition-title"), 0, {
         blur: BLUR
     });
+    addRiseReveal(tl, root.querySelectorAll(".composition-tabs .nav"), 0.15, { blur: BLUR });
     if (wordmark) tl.fromTo(wordmark, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2, ease: "power2.out" }, 0.2);
 
     const firstStart = 0.3;

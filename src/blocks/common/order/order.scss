@@ -3,7 +3,7 @@
 
 // --------------------------------------
 // Order — «Попробуйте курс» (Figma: 1920 / 1440 / 768 / 375)
-// Слева: метка, заголовок, текст, кнопки маркетплейсов, «30 стиков в упаковке».
+// Слева: метка, заголовок, текст, кнопки маркетплейсов.
 // Справа: форма заказа (components/general/form-field + consent-checkbox, валидация — form.js).
 // ≤1023: всё по центру, форма под текстом шириной 351px. Лист-контур справа — только десктоп.
 // --------------------------------------
@@ -210,51 +210,6 @@
     }
 }
 
-.order-note {
-    display: flex;
-    gap: mix.fluid(16px, 8px);
-    align-items: center;
-    margin-top: mix.fluid(27px, 25px) !important;
-    font-size: mix.fluid(16px, 20px);
-    line-height: 1.22;
-
-    @include bp.mq(desktop-s) {
-        gap: 16px;
-        margin-top: 27px !important;
-        font-size: 16px;
-    }
-
-    @include bp.mq(tablet-l) {
-        gap: 8px;
-        justify-content: center;
-        margin-top: 20px !important;
-    }
-
-    @include bp.mq(tablet) {
-        margin-top: 23px !important;
-    }
-
-    // Галочка — встроенный SVG с общим золотым градиентом
-    .check {
-        flex: 0 0 auto;
-        width: mix.fluid(32px, 46px);
-        height: auto;
-        fill: none;
-        stroke: url("#gradient-gold");
-        stroke-width: 3;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-
-        @include bp.mq(desktop-s) {
-            width: 32px;
-        }
-
-        @include bp.mq(tablet-l) {
-            width: 30px;
-        }
-    }
-}
-
 // --------------------------------------
 // Форма
 // --------------------------------------
@@ -338,7 +293,6 @@
         .order-text,
         .order-markets-title,
         .order-markets li,
-        .order-note,
         .order-form,
         .order-leaf {
             visibility: hidden;
