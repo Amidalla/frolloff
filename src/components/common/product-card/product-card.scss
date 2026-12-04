@@ -43,7 +43,7 @@
     }
 
     .media {
-        transform: var(--pc-img-hover);
+        margin-bottom: calc(var(--pc-height) + 2 * var(--pc-grow) - var(--pc-text-top) + var(--pc-media-gap) - var(--pc-bottom));
     }
 
     .details {
@@ -60,13 +60,14 @@
     // Название и граммовка
     --pc-head-top: 27px;
     --pc-name-size: #{mix.fluid(28px, 38px)};
-    --pc-name-lh: 30px;
+    --pc-name-lh: 1.1;
     --pc-weight-size: #{mix.fluid(16px, 20px)};
     --pc-weight-lh: 30px;
 
-    // Фото
+    // Фото: отдельная строка сетки, не пересекается с текстом.
+    --pc-media-gap: 16px;
+    --pc-bottom: 27px;
     --pc-img-width: #{mix.fluid(217px, 265px)};
-    --pc-img-top: #{mix.fluid(103px, 92px)};
 
     // Лист-контур в углу
     --pc-leaf-width: #{mix.fluid(93px, 121px)};
@@ -75,7 +76,6 @@
 
     // Состояние при наведении
     --pc-grow: #{mix.fluid(15px, 26px)};
-    --pc-img-hover: translateY(#{mix.fluid(0px, 8px)}) scale(0.83);
     --pc-hover-leaf-width: #{mix.fluid(193px, 251px)};
     --pc-hover-leaf-left: #{mix.fluid(-85px, -111px)};
     --pc-hover-leaf-top: #{mix.fluid(62px, 80px)};
@@ -101,12 +101,10 @@
         --pc-name-size: 28px;
         --pc-weight-size: 16px;
         --pc-img-width: 217px;
-        --pc-img-top: 103px;
         --pc-leaf-width: 93px;
         --pc-leaf-left: -9px;
         --pc-leaf-top: 48px;
         --pc-grow: 15px;
-        --pc-img-hover: scale(0.76);
         --pc-hover-leaf-width: 193px;
         --pc-hover-leaf-left: -85px;
         --pc-hover-leaf-top: 62px;
@@ -124,7 +122,6 @@
         --pc-name-size: 24px;
         --pc-weight-lh: 18px;
         --pc-img-width: 167px;
-        --pc-img-top: 91px;
         --pc-leaf-width: 104px;
         --pc-leaf-left: -10px;
         --pc-leaf-top: 53px;
@@ -132,13 +129,14 @@
 
     @include bp.mq(tablet) {
         --pc-height: 220px;
-        --pc-head-top: 6px;
+        --pc-head-top: 10px;
+        --pc-media-gap: 8px;
+        --pc-bottom: 12px;
         --pc-name-size: 17px;
-        --pc-name-lh: 20px;
+        --pc-name-lh: 1.18;
         --pc-weight-size: 14px;
         --pc-weight-lh: 16px;
         --pc-img-width: 98px;
-        --pc-img-top: 57px;
         --pc-leaf-width: 50px;
         --pc-leaf-left: -5px;
         --pc-leaf-top: 26px;
@@ -151,25 +149,19 @@
     // Банка витаминов: фото крупнее, карточка чуть выше на планшете/мобильном
     &.jar {
         --pc-img-width: #{mix.fluid(249px, 319px)};
-        --pc-img-top: #{mix.fluid(97px, 89px)};
-        --pc-img-hover: translateY(-10px) scale(0.82);
 
         @include bp.mq(desktop-s) {
             --pc-img-width: 249px;
-            --pc-img-top: 97px;
-            --pc-img-hover: translateY(-10px) scale(0.76);
         }
 
         @include bp.mq(tablet-l) {
             --pc-height: 385px;
             --pc-img-width: 205px;
-            --pc-img-top: 86px;
         }
 
         @include bp.mq(tablet) {
             --pc-height: 235px;
             --pc-img-width: 124px;
-            --pc-img-top: 57px;
         }
     }
 
@@ -197,6 +189,10 @@
     .inner {
         position: absolute;
         inset: 0;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: var(--pc-media-gap);
+        padding: var(--pc-head-top) 8px var(--pc-bottom);
         overflow: hidden;
         background: rgb(255 255 255 / 60%);
         border-radius: var(--pc-radius);
@@ -250,22 +246,15 @@
     }
 
     .head {
-        position: absolute;
-        top: var(--pc-head-top);
-        right: 8px;
-        left: 8px;
+        position: relative;
         z-index: 1;
+        min-width: 0;
         text-align: center;
-
-        // Мобильный: узкая карточка — «Чёрная смородина» должна влезть в строку и на 360
-        @include bp.mq(tablet) {
-            right: 2px;
-            left: 2px;
-        }
     }
 
     .name {
-        margin: 0;
+        margin: 0 0 4px;
+        overflow-wrap: anywhere;
         font-family: var(--font-family-secondary);
         font-size: var(--pc-name-size);
         font-weight: 600;
@@ -285,19 +274,20 @@
     }
 
     .media {
-        position: absolute;
-        top: var(--pc-img-top);
-        left: 50%;
+        position: relative;
         z-index: 1;
-        width: var(--pc-img-width);
-        margin-left: calc(var(--pc-img-width) / -2);
-        transform-origin: 50% 0;
-        transition: transform var(--transition);
+        justify-self: center;
+        width: min(100%, var(--pc-img-width));
+        min-height: 0;
+        transition: margin-bottom var(--transition);
 
         img {
+            position: absolute;
+            inset: 0;
             display: block;
             width: 100%;
-            height: auto;
+            height: 100%;
+            object-fit: contain;
         }
     }
 
@@ -315,8 +305,9 @@
         position: absolute;
         top: var(--pc-text-top);
         left: 50%;
-        width: var(--pc-text-width);
-        margin: 0 0 0 calc(var(--pc-text-width) / -2);
+        width: min(var(--pc-text-width), calc(100% - 24px));
+        margin: 0;
+        transform: translateX(-50%);
         font-size: var(--pc-text-size, 16px);
         line-height: 1.22;
         color: var(--pc-theme-color);
@@ -330,10 +321,10 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: var(--pc-buy-width);
+        width: min(var(--pc-buy-width), calc(100% - 24px));
         height: var(--pc-buy-height);
         padding: 0 6px;
-        margin-left: calc(var(--pc-buy-width) / -2);
+        transform: translateX(-50%);
         font-size: var(--pc-buy-size);
         font-weight: 600;
         line-height: 1.15;

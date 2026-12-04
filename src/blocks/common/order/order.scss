@@ -293,6 +293,7 @@
         .order-text,
         .order-markets-title,
         .order-markets li,
+        .order-note,
         .order-form,
         .order-leaf {
             visibility: hidden;
@@ -310,4 +311,28 @@
     font-size: 14px;
     line-height: 1.4;
     color: var(--color-bordo);
+}
+// Совместимость с существующей секцией заявки в Битриксе.
+.order-note {
+    display: flex;
+    gap: mix.fluid(16px, 8px);
+    align-items: center;
+    margin-top: mix.fluid(27px, 25px) !important;
+    font-size: mix.fluid(16px, 20px);
+    line-height: 1.22;
+    @include bp.mq(desktop-s) { gap: 16px; margin-top: 27px !important; font-size: 16px; }
+    @include bp.mq(tablet-l) { gap: 8px; justify-content: center; margin-top: 20px !important; }
+    @include bp.mq(tablet) { margin-top: 23px !important; }
+    .check {
+        flex: 0 0 auto;
+        width: mix.fluid(32px, 46px);
+        height: auto;
+        fill: none;
+        stroke: url(#gradient-gold);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        @include bp.mq(desktop-s) { width: 32px; }
+        @include bp.mq(tablet-l) { width: 30px; }
+    }
 }

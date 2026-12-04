@@ -33,6 +33,8 @@ function initAnimation(section) {
         0.45
     );
 
+    addRiseReveal(tl, section.querySelectorAll(".order-note"), 0.75, blur);
+
     const form = section.querySelector(".order-form");
     if (form) {
         tl.fromTo(

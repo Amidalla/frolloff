@@ -8,6 +8,8 @@
 
 .flavor-slide {
     position: relative;
+    display: flex;
+    flex-direction: column;
     height: var(--flavor-slide-height, 664px);
     overflow: hidden;
 
@@ -76,24 +78,25 @@
         }
     }
 
-    // Фото шире слайда: фон фото совпадает с фоном секции, края обрезаются незаметно
+    // Фото любого соотношения сторон целиком помещается в доступную область.
     .media {
-        position: absolute;
-        top: var(--flavor-image-top, -102px);
+        position: relative;
         left: 50%;
+        flex: 1;
         width: var(--flavor-image-width, 1026px);
+        max-width: 100%;
+        min-height: 0;
         transform: translateX(-50%);
 
-        @include bp.mq(tablet) {
-            position: relative;
-            top: auto;
-            margin-top: var(--flavor-image-top);
-        }
-
         img {
+            // Запас по краям для параллакса (максимальное смещение — 2%).
+            position: absolute;
+            top: 3%;
+            left: 3%;
             display: block;
-            width: 100%;
-            height: auto;
+            width: 94%;
+            height: 94%;
+            object-fit: contain;
         }
     }
 }
